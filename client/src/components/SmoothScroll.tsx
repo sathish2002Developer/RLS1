@@ -1,0 +1,18 @@
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+
+export default function SmoothScroll() {
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.08,
+      duration: 1.2,
+      autoRaf: true,
+    });
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
+  return null;
+}
